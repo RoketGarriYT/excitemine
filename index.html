@@ -600,39 +600,55 @@
         </div>
       </section>
 
-      <section id="about">
-        <div class="section-head">
-          <div>
-            <h2>Что тебе осталось поменять</h2>
-          </div>
-          <p>
-            В этом шаблоне уже готов весь стиль. Тебе нужно только заменить название программы, версию, размер файла и вставить свою ссылку на скачивание в кнопку.
-          </p>
-        </div>
-
-        <div class="features">
-          <div class="card">
-            <div class="icon">1</div>
-            <h3>Поменяй название</h3>
-            <p>Замени <b>HypeWare</b> на своё название в title, логотипе и главном заголовке.</p>
-          </div>
-          <div class="card">
-            <div class="icon">2</div>
-            <h3>Вставь ссылку</h3>
-            <p>В кнопке скачивания вместо <b>#</b> поставь прямую ссылку на файл или страницу загрузки.</p>
-          </div>
-          <div class="card">
-            <div class="icon">3</div>
-            <h3>Загрузи в Pages</h3>
-            <p>Сохрани файл как <b>index.html</b>, загрузи в репозиторий GitHub и подключи свой домен через Pages.</p>
-          </div>
-        </div>
-      </section>
+      
     </main>
 
     <footer>
-      Сделано в тёмно-красном стиле • Готово для GitHub Pages
+      © HypeWare • Official download page
     </footer>
   </div>
+  <div id="adminPanel" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:9999;">
+    <div style="background:#121217;border:1px solid rgba(255,255,255,.08);padding:30px;border-radius:20px;width:340px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+      <h3 style="margin-bottom:15px;">Admin Panel</h3>
+      <input id="adminUser" placeholder="Login" style="width:100%;margin-bottom:10px;padding:10px;border-radius:10px;border:none;background:#1b1b22;color:white;">
+      <input id="adminPass" type="password" placeholder="Password" style="width:100%;margin-bottom:10px;padding:10px;border-radius:10px;border:none;background:#1b1b22;color:white;">
+      <button onclick="loginAdmin()" style="width:100%;padding:10px;border:none;border-radius:10px;background:#ff3b3b;color:white;font-weight:700;cursor:pointer;">Login</button>
+      <div id="adminEdit" style="display:none;margin-top:15px;">
+        <input id="downloadLink" placeholder="New download link" style="width:100%;margin-bottom:10px;padding:10px;border-radius:10px;border:none;background:#1b1b22;color:white;">
+        <button onclick="setLink()" style="width:100%;padding:10px;border:none;border-radius:10px;background:#c1121f;color:white;font-weight:700;cursor:pointer;">Save Link</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+let btn=document.querySelector('.primary-btn');
+let saved=localStorage.getItem('download');
+if(saved){btn.href=saved}
+
+function loginAdmin(){
+  let u=document.getElementById('adminUser').value;
+  let p=document.getElementById('adminPass').value;
+  if(u==='admin' && p==='admin123'){
+    document.getElementById('adminEdit').style.display='block';
+  } else {
+    alert('Wrong login');
+  }
+}
+
+function setLink(){
+  let link=document.getElementById('downloadLink').value;
+  localStorage.setItem('download',link);
+  btn.href=link;
+  alert('Link updated');
+}
+
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey && e.key==='a'){
+   e.preventDefault();
+   document.getElementById('adminPanel').style.display='flex';
+ }
+});
+</script>
+
 </body>
 </html>
